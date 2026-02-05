@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Oratoria y gestión de agenda</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Bases de la oratoria moderna y del manejo del tiempo: objetivo del discurso, rol del orador, comunicación no verbal y principios de planificación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis de audiencia, estructura del discurso, distracciones y prioridades influyen en la claridad y eficacia de la comunicación profesional.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de presentación y organización del día: inicios, voz, miedo escénico, hábitos de tiempo, manejo de preguntas y cierres.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercicios de preparación del orador, planificación diaria, técnica Pomodoro, presencia escénica y mejora continua del uso del tiempo.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+      // ===== ACTIVIDADES: Oratoria moderna y manejo del tiempo ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Oratoria moderna',
+      title: 'Finalidad de hablar en público',
+      instruction: 'Explicá cuál es el objetivo central de la oratoria moderna en una presentación efectiva.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('conectar') || v.includes('conexion') || v.includes('conexión')) c++;
+        if (v.includes('impacto') || v.includes('impresion') || v.includes('impresión')) c++;
+        if (v.includes('audiencia') || v.includes('publico') || v.includes('público')) c++;
+        if (v.includes('comprension') || v.includes('comprensión') || v.includes('mensaje claro')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en el efecto que debe generar el orador en quienes lo escuchan.',
+      explanation: 'La oratoria moderna busca conectar con la audiencia, generar impacto y dejar una impresión clara que facilite la comprensión del mensaje.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Gestión del tiempo',
+      title: 'Principios básicos del tiempo',
+      instruction: 'Explicá qué principios sostienen un manejo efectivo del tiempo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('planificacion') || v.includes('planificación')) c++;
+        if (v.includes('organizacion') || v.includes('organización')) c++;
+        if (v.includes('priorizacion') || v.includes('priorización') || v.includes('prioridades')) c++;
+        return c >= 2;
+      },
+      tutor: 'Observá cómo se estructura el uso del tiempo antes de ejecutar tareas.',
+      explanation: 'El manejo efectivo del tiempo se basa en la planificación de tareas, la organización de actividades y la priorización entre lo urgente y lo importante.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'El orador',
+      title: 'Componentes fundamentales',
+      instruction: 'Marcá los pilares que conforman a un orador efectivo.',
+      items: [
+        { text: 'Voz', correct: true },
+        { text: 'Lenguaje corporal', correct: true },
+        { text: 'Construcción mental del mensaje', correct: true },
+        { text: 'Uso de recursos tecnológicos', correct: false }
+      ],
+      tutor: 'Identificá los aspectos que dependen directamente del orador.',
+      explanation: 'La voz, el lenguaje corporal y la construcción mental sostienen la comunicación integral del orador.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Uso del tiempo',
+      title: 'Impacto en la productividad',
+      instruction: 'Explicá por qué una mala gestión del tiempo afecta la productividad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('distraccion') || v.includes('distracciones')) c++;
+        if (v.includes('falta de planificacion') || v.includes('sin plan') || v.includes('improvisacion')) c++;
+        if (v.includes('eficiencia') || v.includes('productividad') || v.includes('rendimiento')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá qué sucede cuando no se controla el uso del tiempo.',
+      explanation: 'Las distracciones y la falta de planificación reducen la eficiencia y afectan directamente la productividad diaria.' // [file:12]
+    },
+    {
+      type: 'blanks',
+      badge: 'Discurso',
+      title: 'Procesos de elaboración',
+      instruction:
+        'Completá la frase sobre la preparación del discurso.<br><br>' +
+        'La __________ define qué se va a decir, mientras que la __________ organiza el orden del discurso.',
+      blanks: ['invencion', 'disposicion'],
+      tutor: 'Recordá los procesos previos a hablar en público.',
+      explanation: 'La invención selecciona ideas y la disposición organiza el mensaje de forma estratégica.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Organización personal',
+      title: 'Hábitos productivos',
+      instruction: 'Explicá por qué la disciplina es clave en el manejo del tiempo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('habito') || v.includes('hábitos')) c++;
+        if (v.includes('constancia') || v.includes('consistencia')) c++;
+        if (v.includes('disciplina')) c++;
+        if (v.includes('tiempo') || v.includes('productivo') || v.includes('productividad')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en la repetición sostenida de conductas.',
+      explanation: 'La disciplina y la constancia permiten sostener hábitos productivos que mejoran el uso del tiempo.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'No verbal',
+      title: 'Elementos corporales',
+      instruction: 'Seleccioná los elementos de la expresión corporal.',
+      items: [
+        { text: 'Postura', correct: true },
+        { text: 'Gestos', correct: true },
+        { text: 'Ubicación en el escenario', correct: true },
+        { text: 'Lectura literal del texto', correct: false }
+      ],
+      tutor: 'Observá qué comunica el cuerpo más allá de las palabras.',
+      explanation: 'La postura, los gestos y la ubicación refuerzan o contradicen el mensaje verbal.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Planificación',
+      title: 'Anticipación de tareas',
+      instruction: 'Explicá cómo la planificación mejora el uso del tiempo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('anticipar') || v.includes('prever')) c++;
+        if (v.includes('tarea') || v.includes('actividades')) c++;
+        if (v.includes('plazo') || v.includes('plazos') || v.includes('realista')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en el valor de prever antes de actuar.',
+      explanation: 'Planificar permite anticipar tareas y establecer plazos realistas para un uso más eficiente del tiempo.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Productividad',
+      title: 'Gestión del tiempo',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'La multitarea mejora la calidad del trabajo.', color: 'red' },
+        { text: 'Priorizar tareas ayuda a reducir el estrés.', color: 'green' },
+        { text: 'La falta de prioridades genera frustración.', color: 'green' }
+      ],
+      tutor: 'Evaluá el impacto real de cómo usás tu tiempo.',
+      explanation: 'La priorización mejora la productividad, mientras que la multitarea y la ausencia de prioridades suelen disminuir la calidad del trabajo y aumentar la frustración.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Integración',
+      title: 'Oratoria + tiempo',
+      instruction: 'Explicá por qué oratoria y manejo del tiempo se complementan en presentaciones profesionales.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('claridad') || v.includes('mensaje claro')) c++;
+        if (v.includes('organizacion del tiempo') || v.includes('tiempo') || v.includes('cronograma')) c++;
+        if (v.includes('eficacia') || v.includes('efectiva') || v.includes('impacto')) c++;
+        return c >= 2;
+      },
+      tutor: 'Relacioná preparación del mensaje y administración del tiempo.',
+      explanation: 'La claridad del mensaje y la organización del tiempo aumentan la eficacia de toda presentación profesional.' // [file:12]
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Audiencia',
+      title: 'Conocer al público',
+      instruction: 'Analizá por qué conocer a la audiencia mejora la efectividad del discurso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('audiencia') || v.includes('publico') || v.includes('público')) c++;
+        if (v.includes('adaptar') || v.includes('adaptacion') || v.includes('adaptación')) c++;
+        if (v.includes('impacto') || v.includes('relevante') || v.includes('pertinente')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en cómo cambia el mensaje según quién escucha.',
+      explanation: 'Conocer a la audiencia permite adaptar el mensaje y aumentar el impacto del discurso, logrando una comunicación más efectiva.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Urgente/importante',
+      title: 'Diferenciar tareas',
+      instruction: 'Analizá la diferencia entre tareas urgentes e importantes en la organización diaria.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('urgente')) c++;
+        if (v.includes('importante')) c++;
+        if (v.includes('prioridad') || v.includes('prioridades')) c++;
+        if (v.includes('bajo valor') || v.includes('poco valor') || v.includes('estrategico') || v.includes('estratégico')) c++;
+        return c >= 2;
+      },
+      tutor: 'Observá cómo se decide qué hacer primero.',
+      explanation: 'Distinguir entre urgencia e importancia permite definir prioridades y evitar dedicar tiempo a tareas de bajo valor.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Discurso',
+      title: 'Características esenciales',
+      instruction: 'Marcá las características que debe cumplir un discurso profesional.',
+      items: [
+        { text: 'Claridad', correct: true },
+        { text: 'Brevedad', correct: true },
+        { text: 'Impacto', correct: true },
+        { text: 'Improvisación sin preparación', correct: false }
+      ],
+      tutor: 'Identificá qué favorece la comprensión del mensaje.',
+      explanation: 'La claridad, la brevedad y el impacto fortalecen la eficacia del discurso profesional.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Distracciones',
+      title: 'Efectos en el rendimiento',
+      instruction: 'Analizá cómo las distracciones afectan la gestión del tiempo y la productividad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('distraccion') || v.includes('distracciones') || v.includes('interrupcion') || v.includes('interrupciones')) c++;
+        if (v.includes('concentracion') || v.includes('concentración') || v.includes('foco')) c++;
+        if (v.includes('productividad') || v.includes('rendimiento')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá qué ocurre cuando se interrumpe el foco de trabajo.',
+      explanation: 'Las interrupciones reducen la concentración y disminuyen la productividad al fragmentar el tiempo disponible.' // [file:12]
+    },
+    {
+      type: 'blanks',
+      badge: 'Estructura',
+      title: 'Estructura básica del discurso',
+      instruction:
+        'Completá la frase.<br><br>' +
+        'Todo discurso efectivo se organiza en __________, desarrollo y __________.',
+      blanks: ['introduccion', 'conclusion'],
+      tutor: 'Recordá cómo se divide un discurso completo.',
+      explanation: 'La introducción y la conclusión enmarcan el desarrollo del discurso y refuerzan el mensaje.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Procrastinación',
+      title: 'Postergar tareas',
+      instruction: 'Analizá por qué la procrastinación dificulta el cumplimiento de objetivos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('procrastinacion') || v.includes('postergacion') || v.includes('postergación')) c++;
+        if (v.includes('estres') || v.includes('estrés')) c++;
+        if (v.includes('objetivo') || v.includes('metas')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en las consecuencias de dejar tareas para después.',
+      explanation: 'La postergación de tareas incrementa el estrés y dificulta el logro de objetivos planificados.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Lenguaje corporal',
+      title: 'Impacto comunicacional',
+      instruction: 'Seleccioná conductas corporales que transmiten seguridad al hablar.',
+      items: [
+        { text: 'Postura abierta', correct: true },
+        { text: 'Movimientos bruscos', correct: false },
+        { text: 'Gestos medidos', correct: true },
+        { text: 'Contacto visual', correct: true }
+      ],
+      tutor: 'Observá qué conductas generan confianza.',
+      explanation: 'La postura abierta, los gestos medidos y el contacto visual fortalecen la conexión con la audiencia.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Planificación diaria',
+      title: 'Organización y control',
+      instruction: 'Analizá cómo la organización diaria mejora el control del tiempo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('planificacion diaria') || v.includes('planificación diaria') || v.includes('agenda')) c++;
+        if (v.includes('control') || v.includes('orden')) c++;
+        if (v.includes('tareas') || v.includes('actividades')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en el orden previo a la acción.',
+      explanation: 'La planificación diaria permite controlar las tareas y optimizar el uso del tiempo disponible.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Buenas prácticas',
+      title: 'Comunicación y tiempo',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Hablar demasiado rápido mejora la comprensión.', color: 'red' },
+        { text: 'Planificar reduce la improvisación innecesaria.', color: 'green' },
+        { text: 'El silencio puede reforzar un mensaje.', color: 'green' }
+      ],
+      tutor: 'Evaluá cómo el ritmo y la pausa influyen en la comunicación.',
+      explanation: 'El control del ritmo, la planificación y el uso del silencio mejoran la claridad del mensaje.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Desempeño',
+      title: 'Tiempo y oratoria',
+      instruction: 'Analizá por qué una buena gestión del tiempo potencia la oratoria profesional.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('preparacion') || v.includes('preparación')) c++;
+        if (v.includes('tiempo') || v.includes('ensayo') || v.includes('organizacion')) c++;
+        if (v.includes('claridad') || v.includes('eficacia') || v.includes('efectiva')) c++;
+        return c >= 2;
+      },
+      tutor: 'Relacioná tiempo disponible y calidad del mensaje.',
+      explanation: 'La preparación adecuada y el uso eficiente del tiempo mejoran la claridad y la eficacia de la oratoria.' // [file:12]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Inicio',
+      title: 'Presentación sin introducción',
+      instruction: 'Un orador inicia su exposición sin saludar ni contextualizar el tema. Analizá qué dificultad puede generar esta decisión.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('introduccion') || v.includes('saludo') || v.includes('contexto')) &&
+          (v.includes('atencion') || v.includes('atención') || v.includes('interes') || v.includes('interés') || v.includes('vinculo') || v.includes('vínculo'))
+        );
+      },
+      tutor: 'Pensá en el rol del comienzo para captar interés.',
+      explanation: 'La falta de una introducción dificulta captar la atención de la audiencia y debilita el primer vínculo comunicacional.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Uso de la voz',
+      title: 'Conductas vocales',
+      instruction: 'Indicá si las conductas descriptas son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Hablar de forma monótona reduce el impacto del mensaje.', color: 'green' },
+        { text: 'La proyección de la voz no influye en la comprensión.', color: 'red' },
+        { text: 'Variar el tono ayuda a sostener la atención.', color: 'green' }
+      ],
+      tutor: 'Observá cómo la voz modifica la recepción del mensaje.',
+      explanation: 'La modulación y la proyección de la voz influyen directamente en la atención y comprensión del discurso.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Jornada',
+      title: 'Día sin planificación',
+      instruction: 'Una persona inicia su día sin planificar tareas y termina postergando actividades importantes. Analizá la causa principal.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('falta de planificacion') || v.includes('sin plan') || v.includes('no planificar')) &&
+          (v.includes('prioridad') || v.includes('prioridades')) &&
+          (v.includes('postergacion') || v.includes('procrastinacion') || v.includes('dejar para despues'))
+        );
+      },
+      tutor: 'Pensá en lo que ocurre cuando no se decide qué hacer primero.',
+      explanation: 'La ausencia de planificación y prioridades favorece la postergación de tareas importantes.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Escena',
+      title: 'Conductas en escena',
+      instruction: 'Marcá conductas corporales adecuadas durante una presentación.',
+      items: [
+        { text: 'Postura firme', correct: true },
+        { text: 'Movimientos bruscos', correct: false },
+        { text: 'Gestos coherentes con el mensaje', correct: true },
+        { text: 'Contacto visual', correct: true }
+      ],
+      tutor: 'Identificá qué refuerza el mensaje verbal.',
+      explanation: 'La postura firme, los gestos coherentes y el contacto visual fortalecen la comunicación no verbal.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Orden',
+      title: 'Ideas desordenadas',
+      instruction: 'Analizá qué efecto genera presentar ideas sin un orden progresivo en un discurso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('desorden') || v.includes('sin orden') || v.includes('caotico')) &&
+          (v.includes('comprension') || v.includes('comprensión') || v.includes('claridad') || v.includes('confusion') || v.includes('confusión'))
+        );
+      },
+      tutor: 'Pensá en cómo procesa la información quien escucha.',
+      explanation: 'La falta de orden dificulta la comprensión del mensaje y debilita la claridad del discurso.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Hábitos',
+      title: 'Uso cotidiano del tiempo',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Revisar redes sociales sin control puede convertirse en un ladrón del tiempo.', color: 'green' },
+        { text: 'Las interrupciones mejoran la concentración.', color: 'red' },
+        { text: 'Bloquear momentos de trabajo ayuda al enfoque.', color: 'green' }
+      ],
+      tutor: 'Evaluá qué hábitos consumen tiempo sin aportar valor.',
+      explanation: 'El control de distracciones y la organización de bloques de trabajo favorecen el enfoque y la productividad.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Miedo escénico',
+      title: 'Reinterpretar el miedo',
+      instruction: 'Un orador siente nervios intensos al comenzar a hablar. Analizá cómo puede reinterpretar esa sensación para que lo ayude.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('miedo') || v.includes('nervios') || v.includes('ansiedad')) &&
+          (v.includes('energia') || v.includes('emoción') || v.includes('activar') || v.includes('atencion')) &&
+          (v.includes('control') || v.includes('manejar') || v.includes('gestionar'))
+        );
+      },
+      tutor: 'Pensá el miedo como señal y no como obstáculo.',
+      explanation: 'El miedo puede reinterpretarse como una emoción que activa la atención y favorece el control del discurso.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Buenas prácticas',
+      title: 'Administración del tiempo',
+      instruction: 'Seleccioná acciones que favorecen una mejor administración del tiempo.',
+      items: [
+        { text: 'Planificar el día', correct: true },
+        { text: 'Definir prioridades', correct: true },
+        { text: 'Aceptar interrupciones constantes', correct: false },
+        { text: 'Revisar objetivos', correct: true }
+      ],
+      tutor: 'Identificá prácticas que ordenan la jornada.',
+      explanation: 'La planificación, la definición de prioridades y la revisión de objetivos optimizan el uso del tiempo.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Preguntas',
+      title: 'Manejo de objeciones',
+      instruction: 'Analizá por qué responder con calma ante una objeción preserva la relación con la audiencia.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('calma') || v.includes('tranquilo') || v.includes('sereno')) &&
+          (v.includes('confianza') || v.includes('credibilidad')) &&
+          (v.includes('relacion') || v.includes('relación') || v.includes('dialogo') || v.includes('diálogo'))
+        );
+      },
+      tutor: 'Pensá en la reacción emocional del orador.',
+      explanation: 'Una actitud calmada sostiene la confianza y refuerza la credibilidad frente a la audiencia.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Impacto final',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'El cierre es la parte menos recordada del discurso.', color: 'red' },
+        { text: 'Variar el tono al finalizar refuerza el mensaje.', color: 'green' },
+        { text: 'Volver sobre ideas secundarias debilita el cierre.', color: 'green' }
+      ],
+      tutor: 'Pensá qué es lo último que se lleva quien escucha.',
+      explanation: 'El cierre refuerza el mensaje final y deja una impresión duradera en la audiencia.' // [file:12]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Preparación',
+      title: 'Antes de la presentación',
+      instruction: 'Marcá acciones que ayudan a prepararse antes de hablar en público.',
+      items: [
+        { text: 'Investigar el tema', correct: true },
+        { text: 'Definir el objetivo del discurso', correct: true },
+        { text: 'Improvisar sin preparación', correct: false },
+        { text: 'Conocer a la audiencia', correct: true }
+      ],
+      tutor: 'Pensá qué acciones fortalecen la seguridad inicial.',
+      explanation: 'La investigación, el objetivo claro y el conocimiento de la audiencia fortalecen la preparación del orador.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Planificación diaria',
+      title: 'Rendimiento profesional',
+      instruction: 'Explicá cómo organizar el día mejora el rendimiento profesional.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('planificacion') || v.includes('planificación') || v.includes('organizacion') || v.includes('organización')) &&
+          (v.includes('rendimiento') || v.includes('productividad') || v.includes('resultados'))
+        );
+      },
+      tutor: 'Relacioná orden previo y resultados obtenidos.',
+      explanation: 'La planificación y la organización diaria mejoran el rendimiento al ordenar tareas y tiempos disponibles.' // [file:12]
+    },
+    {
+      type: 'blanks',
+      badge: 'Pomodoro',
+      title: 'Técnica Pomodoro',
+      instruction:
+        'Completá la frase.<br><br>' +
+        'El método Pomodoro propone trabajar en intervalos de ______ minutos seguidos de pausas breves.',
+      blanks: ['25'],
+      tutor: 'Recordá la duración estándar del intervalo de trabajo.',
+      explanation: 'Los intervalos de 25 minutos favorecen la concentración y reducen la fatiga mental.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Ritmo',
+      title: 'Ritmo y claridad',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Hablar demasiado rápido dificulta la comprensión.', color: 'green' },
+        { text: 'El silencio puede utilizarse como recurso expresivo.', color: 'green' },
+        { text: 'Mantener un tono constante evita distracciones.', color: 'red' }
+      ],
+      tutor: 'Evaluá cómo el ritmo influye en la claridad del mensaje.',
+      explanation: 'El ritmo adecuado y el uso del silencio mejoran la claridad y la atención del público.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Prioridades',
+      title: 'Reducir el estrés',
+      instruction: 'Explicá por qué definir prioridades reduce el estrés diario.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('prioridad') || v.includes('prioridades')) &&
+          (v.includes('control') || v.includes('organizacion') || v.includes('organización')) &&
+          (v.includes('estres') || v.includes('estrés') || v.includes('sobrecarga'))
+        );
+      },
+      tutor: 'Pensá en qué ocurre cuando todo parece urgente.',
+      explanation: 'Definir prioridades permite mayor control del tiempo y reduce el estrés asociado a la sobrecarga de tareas.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Presencia',
+      title: 'Seguridad escénica',
+      instruction: 'Seleccioná conductas que transmiten seguridad durante una presentación.',
+      items: [
+        { text: 'Postura abierta', correct: true },
+        { text: 'Contacto visual', correct: true },
+        { text: 'Movimientos nerviosos', correct: false },
+        { text: 'Gestos coherentes', correct: true }
+      ],
+      tutor: 'Observá qué conductas generan confianza en quien escucha.',
+      explanation: 'La postura abierta, el contacto visual y los gestos coherentes transmiten seguridad escénica.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Cierre',
+      title: 'Cierre efectivo',
+      instruction: 'Explicá por qué el cierre del discurso debe ser claro y breve.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('cierre') || v.includes('conclusion') || v.includes('conclusión')) &&
+          (v.includes('mensaje final') || v.includes('recuerdo') || v.includes('memoria') || v.includes('impacto'))
+        );
+      },
+      tutor: 'Pensá en lo último que permanece en la memoria del público.',
+      explanation: 'Un cierre claro refuerza el mensaje final y aumenta el recuerdo del discurso.' // [file:12]
+    },
+    {
+      type: 'traffic',
+      badge: 'Hábitos',
+      title: 'Hábitos productivos',
+      instruction: 'Indicá si las afirmaciones son correctas (verde) o incorrectas (rojo).',
+      items: [
+        { text: 'Trabajar sin pausas mejora la productividad.', color: 'red' },
+        { text: 'Dividir tareas grandes en partes facilita el avance.', color: 'green' },
+        { text: 'La revisión periódica ayuda a mejorar la organización.', color: 'green' }
+      ],
+      tutor: 'Analizá cómo pequeños ajustes mejoran el uso del tiempo.',
+      explanation: 'La división de tareas y la revisión periódica favorecen hábitos productivos y sostenibles.' // [file:12]
+    },
+    {
+      type: 'text',
+      badge: 'Objeciones',
+      title: 'Respuesta respetuosa',
+      instruction: 'Explicá cómo una respuesta respetuosa ante una objeción fortalece la comunicación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('respeto') || v.includes('respetuosa')) &&
+          (v.includes('confianza') || v.includes('credibilidad')) &&
+          (v.includes('dialogo') || v.includes('diálogo') || v.includes('relacion') || v.includes('relación'))
+        );
+      },
+      tutor: 'Pensá en la relación que se construye al responder.',
+      explanation: 'Responder con respeto sostiene la confianza y favorece el diálogo con la audiencia.' // [file:12]
+    },
+    {
+      type: 'checklist',
+      badge: 'Mejora continua',
+      title: 'Evaluación personal',
+      instruction: 'Marcá acciones que favorecen la mejora continua en la gestión del tiempo.',
+      items: [
+        { text: 'Revisión diaria', correct: true },
+        { text: 'Autoevaluación semanal', correct: true },
+        { text: 'Ignorar errores', correct: false },
+        { text: 'Ajustar estrategias', correct: true }
+      ],
+      tutor: 'Identificá prácticas que permiten mejorar con el tiempo.',
+      explanation: 'La revisión, la autoevaluación y el ajuste de estrategias sostienen la mejora continua del tiempo.' // [file:12]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
